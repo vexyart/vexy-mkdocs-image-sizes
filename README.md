@@ -1,0 +1,1 @@
+# vexy-mkdocs-imagesizes
