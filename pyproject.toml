@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vexy-mkdocs-image-sizes"
+dynamic = ["version"]
+description = "MkDocs/ProperDocs plugin: probe image sizes and edges, add width/height, rule-based classes, figures and lightbox links."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [{ name = "Vexy Lines Team", email = "help@vexy.art" }]
+keywords = ["mkdocs", "properdocs", "plugin", "images", "markdown"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: MkDocs",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Documentation",
+  "Typing :: Typed",
+]
+dependencies = [
+  "mkdocs>=1.6",
+  "Markdown>=3.5",
+  "Pillow>=10.0",
+  "loguru>=0.7",
+  "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "mypy",
+  "types-Markdown",
+  "types-defusedxml",
+]
+
+[project.urls]
+Homepage = "https://github.com/vexyart/vexy-mkdocs-image-sizes"
+Repository = "https://github.com/vexyart/vexy-mkdocs-image-sizes"
+
+[project.entry-points."mkdocs.plugins"]
+image-sizes = "mkdocs_image_sizes.plugin:ImageSizesPlugin"
+
+[project.entry-points."markdown.extensions"]
+image_sizes = "mkdocs_image_sizes.extension:ImageSizesExtension"
+
+[tool.hatch.version]
+source = "vcs"
+raw-options = { fallback_version = "0.0.0" }
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/mkdocs_image_sizes/__version__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mkdocs_image_sizes"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "ARG", "PIE", "PL", "RUF"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ARG001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["mkdocs.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
